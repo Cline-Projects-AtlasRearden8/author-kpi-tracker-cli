@@ -2,6 +2,12 @@
 
 Python CLI that tracks book sales, royalties, promotion performance, and response times for indie authors across KDP and other platforms.
 
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+**Copyright (c) 2026 Asdale Dynamics, LLC**
+
 ## Usage
 
 ### Installation
@@ -15,22 +21,13 @@ pip install -e .
 #### Add a sales record
 
 ```bash
-author-kpi add-sales \
-  --book-title "The Massive AI Manual" \
-  --platform amazon \
-  --units 50 \
-  --price 9.99
+author-kpi add-sales   --book-title "The Massive AI Manual"   --platform amazon   --units 50   --price 9.99
 ```
 
 #### Add a promotion record
 
 ```bash
-author-kpi add-promotion \
-  --book-title "The Massive AI Manual" \
-  --promotion-name "FreeBookBub Summer Sale" \
-  --platform freebookpromo \
-  --units-sold 200 \
-  --revenue 1500.00
+author-kpi add-promotion   --book-title "The Massive AI Manual"   --promotion-name "FreeBookBub Summer Sale"   --platform freebookpromo   --units-sold 200   --revenue 1500.00
 ```
 
 #### Show dashboard
@@ -54,7 +51,7 @@ author-kpi analyze
 
 ## Project Structure
 
-```
+```text
 author-kpi-tracker-cli/
 ├── LICENSE          # MIT License (c) 2026 Asdale Dynamics, LLC
 ├── idea.md          # Idea definition and verdict
@@ -96,6 +93,7 @@ Sales data is stored in `sales_data.json` with the following structure:
 ## Royalty Calculation
 
 Royalty rates per platform:
+
 - Amazon: 35%
 - Kobo: 30%
 - Draft2Digital: 60%
@@ -112,3 +110,15 @@ pytest
 ### Add a new command
 
 Edit `author_kpi_tracker/cli.py` and add a new `@main.command()` decorated function.
+
+## Files Created
+
+- `idea.md` — Project idea with VERDICT: BUILD
+- `LICENSE` — MIT License (c) 2026 Asdale Dynamics, LLC
+- `README.md` — Usage documentation with copy-paste commands
+- `author_kpi_tracker/__init__.py` — Package init
+- `author_kpi_tracker/cli.py` — Main CLI module (5 commands + helpers)
+- `sales_data.json` — Data storage file (auto-generated)
+- `tests/test_kpi.py` — 13 pytest tests
+- `.gitignore` — Excludes `__pycache__/` and `*.pyc`
+- `.github/workflows/` — Not created (as specified)

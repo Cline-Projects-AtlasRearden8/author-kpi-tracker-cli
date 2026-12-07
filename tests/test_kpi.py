@@ -131,3 +131,28 @@ class TestAppendSales:
         assert len(data["sales"]) == 2
         assert data["sales"][0]["platform"] == "amazon"
         assert data["sales"][1]["platform"] == "kobo"
+
+
+class TestAppendPromotion:
+    """Test promotion appending logic."""
+
+    def test_append_promotion_creates_list(self):
+        """Append creates promotions list if not present."""
+        data = {}
+        from author_kpi_tracker.cli import append_promotion
+        append_promotion(data, "Test Book", "FreeBookBub Test", "freebookpromo", 200, 1500.0, "2024-01-15")
+        assert "promotions" in data
+        assert len(data["promotions"]) == 1
+        assert data["promotions"][0]["book_title"] == "Test Book"
+        assert data["promotions"][0]["units_sold"] == 200
+        assert data["promotions"][0]["revenue"] == 1500.0
+
+    def test_append_promotion_multiple(self):
+        """Append multiple promotion records accumulate."""
+        data = {}
+        from author_kpi_tracker.cli import append_promotion
+        append_promotion(data, "Test Book", "FreeBookBub Sale 1", "freebookpromo", 200, 1500.0, "2024-01-15")
+        append_promotion(data, "Test Book", "BookBub Sale", "bookbub", 150, 1000.0, "2024-01-20")
+        assert len(data["promotions"]) == 2
+        assert data["promotions"][0]["platform"] == "freebookpromo"
+        assert data["promotions"][1]["platform"] == "bookbub"

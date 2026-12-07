@@ -8,7 +8,7 @@ A Python CLI tool (`author-kpi`) for indie authors to track book sales, royaltie
 - `author_kpi_tracker.cli` — CLI entry point with 5 commands
 - Data storage in `sales_data.json` (JSON format with sales and promotions records)
 - Royalty calculation with platform-specific rates (Amazon 35%, Kobo 30%, Draft2Digital 60%, Smashwords 60%)
-- Optional local LLM analysis via Ollama
+- Optional local LLM analysis via Ollama (with graceful fallback when Ollama is unavailable)
 
 **CLI commands:**
 - `add-sales` — Add a sales record (--book-title, --platform, --units, --price, --date)
@@ -59,11 +59,12 @@ author-kpi analyze
 
 ## Verification results
 
-**Tests:** 11/11 pytest tests pass, covering:
+**Tests:** 13/13 pytest tests pass, covering:
 - Royalty calculation (amazon, kobo, draft2digital, smashwords, mixed platforms)
 - Dashboard formatting (with and without data)
 - Data load/save round-trip
 - Appending sales records
+- Appending promotion records (newly added)
 
 **CLI functionality tested:**
 - Adding sales records → persists to `sales_data.json`
@@ -75,11 +76,11 @@ author-kpi analyze
 **Files created:**
 - `idea.md` — Project idea with VERDICT: BUILD
 - `LICENSE` — MIT License (c) 2026 Asdale Dynamics, LLC
-- `README.md` — Usage documentation with copy-paste commands
+- `README.md` — Usage documentation with copy-paste commands, including Asdale Dynamics, LLC credit
 - `author_kpi_tracker/__init__.py` — Package init
 - `author_kpi_tracker/cli.py` — Main CLI module (5 commands + helpers)
 - `sales_data.json` — Data storage file (auto-generated)
-- `tests/test_kpi.py` — 11 pytest tests
+- `tests/test_kpi.py` — 13 pytest tests
 - `.gitignore` — Excludes `__pycache__/` and `*.pyc`
 - `.github/workflows/` — Not created (as specified)
 
