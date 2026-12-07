@@ -1,0 +1,21 @@
+{
+  "sales": [
+    {
+      "book_title": "The Massive AI Manual",
+      "platform": "amazon",
+      "units": 50,
+      "price": 9.99,
+      "date": "2026-12-07"
+    }
+  ],
+  "promotions": [
+    {
+      "book_title": "The Massive AI Manual",
+      "promotion_name": "FreeBookBub",
+      "platform": "freebookpromo",
+      "units_sold": 200,
+      "revenue": 1500.0,
+      "date": "2026-12-07"
+    }
+  ]
+}
